@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умная ферма - Полная версия 🐮 </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1545469806-47b7739c7d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #5a6c7d;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background: none;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+        
+        .tab.active {
+            background: #48dbfb;
+            color: white;
+            box-shadow: 0 4px 15px rgba(72, 219, 251, 0.4);
+        }
+        
+        .tab:hover {
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ДОБАВЛЕНА ПАНЕЛЬ ПОИСКА */
+        .search-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #48dbfb;
+            box-shadow: 0 0 0 3px rgba(72, 219, 251, 0.1);
+            background: white;
+        }
+        
+        .search-btn {
+            padding: 12px 25px;
+            background: #48dbfb;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .search-btn:hover {
+            background: #0abde3;
+            transform: translateY(-2px);
+        }
+        
+        .search-results-info {
+            margin-top: 10px;
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .search-highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .clear-search {
+            background: transparent;
+            border: none;
+            color: #48dbfb;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            text-decoration: underline;
+        }
+        
+        .clear-search:hover {
+            color: #0abde3;
+        }
+
+        /* ДОБАВЛЯЕМ СТИЛИ ДЛЯ УПРАВЛЕНИЯ ПОЛЬЗОВАТЕЛЯМИ */
+        .users-management {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+        
+        .users-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 15px 0;
+            border: 1px solid rgba(224, 224, 224, 0.8);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(224, 224, 224, 0.8);
+        }
+        
+        .user-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .user-chat-id {
+            font-size: 0.8rem;
+            color: #666;
+            font-family: monospace;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .user-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-btn.delete {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .user-btn.delete:hover {
+            background: #ee5253;
+        }
+        
+        .user-btn.test {
+            background: #48dbfb;
+            color: white;
+        }
+        
+        .user-btn.test:hover {
+            background: #0abde3;
+        }
+        
+        .add-user-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .user-name-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .user-chat-id-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: monospace;
+        }
+        
+        .add-user-btn {
+            padding: 10px 20px;
+            background: #1dd1a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-user-btn:hover {
+            background: #10ac84;
+        }
+        
+        .users-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .mass-notification-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff9f43;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .mass-notification-btn:hover {
+            background: #ff7f00;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .cows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .cow-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(72, 219, 251, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(29, 209, 161, 0.1) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cow-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cow-card.alarm-now {
+            border-color: #ff4757;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 234, 234, 0.95));
+            animation: pulse-alarm 2s infinite;
+        }
+        
+        .cow-card.alarm-critical {
+            border-color: #ff9f43;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 243, 232, 0.95));
+        }
+        
+        .cow-card.alarm-warning {
+            border-color: #feca57;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 249, 232, 0.95));
+        }
+        
+        .cow-card.alarm-active {
+            border-color: #48dbfb;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(232, 249, 255, 0.95));
+        }
+        
+        @keyframes pulse-alarm {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .cow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .cow-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cow-emoji {
+            font-size: 1.8rem;
+        }
+        
+        .cow-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-now {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .status-critical {
+            background: #ff9f43;
+            color: white;
+        }
+        
+        .status-warning {
+            background: #feca57;
+            color: #2c3e50;
+        }
+        
+        .status-active {
+            background: #48dbfb;
+            color: #2c3e50;
+        }
+        
+        .status-normal {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .cow-timer {
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+        }
+        
+        .timer-time {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .timer-days {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .timer-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .cow-details {
+            margin: 15px 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+        
+        .cow-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.restart {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .action-btn.restart:hover {
+            background: #10ac84;
+        }
+        
+        .action-btn.delete {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .action-btn.delete:hover {
+            background: #ee5253;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .panel-section {
+            margin-bottom: 25px;
+        }
+        
+        .panel-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .add-cow-form {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #48dbfb;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #48dbfb;
+            box-shadow: 0 0 0 3px rgba(72, 219, 251, 0.1);
+            background: white;
+        }
+        
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .time-input-group {
+            text-align: center;
+        }
+        
+        .time-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .time-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn.primary {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .btn.primary:hover {
+            background: #10ac84;
+        }
+        
+        .btn.secondary {
+            background: #576574;
+            color: white;
+        }
+        
+        .btn.secondary:hover {
+            background: #485460;
+        }
+        
+        .sound-controls {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .sound-toggle {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #1dd1a1;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .sound-test-btn {
+            width: 100%;
+            padding: 10px;
+            background: #48dbfb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-test-btn:hover {
+            background: #0abde3;
+        }
+        
+        .playing-sound {
+            animation: sound-pulse 0.5s infinite;
+        }
+        
+        @keyframes sound-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .quick-add {
+            background: rgba(248, 249, 250, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .quick-add-btn {
+            width: 100%;
+            padding: 15px;
+            background: #ff9ff3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-add-btn:hover {
+            background: #f368e0;
+            transform: translateY(-2px);
+        }
+        
+        .quick-time-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .quick-time-btn {
+            padding: 10px;
+            background: rgba(248, 249, 250, 0.8);
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-time-btn:hover {
+            background: #48dbfb;
+            color: white;
+            border-color: #48dbfb;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-btn.active {
+            background: #48dbfb;
+            color: white;
+            border-color: #48dbfb;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .observation-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cameras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .camera-card {
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            border: 3px solid rgba(233, 236, 239, 0.8);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .camera-card:hover {
+            border-color: #48dbfb;
+            transform: translateY(-5px);
+        }
+        
+        .camera-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .camera-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .camera-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .camera-status.offline {
+            background: #ff6b6b;
+        }
+        
+        .camera-preview {
+            width: 100%;
+            height: 250px;
+            background: #2c3e50;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .camera-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .camera-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .camera-btn.primary {
+            background: #48dbfb;
+            color: white;
+        }
+        
+        .camera-btn.primary:hover {
+            background: #0abde3;
+        }
+        
+        .camera-btn.secondary {
+            background: #576574;
+            color: white;
+        }
+        
+        .camera-btn.secondary:hover {
+            background: #485460;
+        }
+        
+        .analysis-section {
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .analysis-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .comments-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .comment-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .cow-comment-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .comment-status {
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-ready {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .status-not-ready {
+            background: #ff9f43;
+            color: white;
+        }
+        
+        .status-unknown {
+            background: #576574;
+            color: white;
+        }
+        
+        .comment-text {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        
+        .comment-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(224, 224, 224, 0.8);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .comment-input:focus {
+            outline: none;
+            border-color: #48dbfb;
+            background: white;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .cow-cards-section {
+            margin-top: 40px;
+        }
+        
+        .cow-cards-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .cow-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .cow-profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cow-profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .cow-profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-emoji {
+            font-size: 1.8rem;
+        }
+        
+        .profile-details {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(248, 249, 250, 0.8);
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .detail-value {
+            color: #333;
+            text-align: right;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .profile-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-btn.edit {
+            background: #48dbfb;
+            color: white;
+        }
+        
+        .profile-btn.edit:hover {
+            background: #0abde3;
+        }
+        
+        .profile-btn.view {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .profile-btn.view:hover {
+            background: #10ac84;
+        }
+        
+        .export-section {
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .export-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .export-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .export-btn.excel {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .export-btn.excel:hover {
+            background: #10ac84;
+        }
+        
+        .export-btn.text {
+            background: #ff9f43;
+            color: white;
+        }
+        
+        .export-btn.text:hover {
+            background: #ff7f00;
+        }
+        
+        .export-btn.all {
+            background: #48dbfb;
+            color: white;
+        }
+        
+        .export-btn.all:hover {
+            background: #0abde3;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn.primary {
+            background: #1dd1a1;
+            color: white;
+        }
+        
+        .modal-btn.primary:hover {
+            background: #10ac84;
+        }
+        
+        .modal-btn.secondary {
+            background: #576574;
+            color: white;
+        }
+        
+        .modal-btn.secondary:hover {
+            background: #485460;
+        }
+
+        /* Анимированные коровки в углах */
+        .cow-decoration {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.1;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cow-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .cow-2 {
+            top: 15%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .cow-3 {
+            bottom: 10%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        .cow-4 {
+            bottom: 15%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .comments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cameras-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-panel {
+                position: static;
+            }
+
+            .cow-decoration {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .cow-cards-grid,
+            .cows-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-inputs,
+            .quick-time-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-buttons {
+                flex-direction: column;
+            }
+            
+            .add-user-form {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .cow-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные декоративные коровки -->
+    <div class="cow-decoration cow-1">🐄</div>
+    <div class="cow-decoration cow-2">🐮</div>
+    <div class="cow-decoration cow-3">🐄</div>
+    <div class="cow-decoration cow-4">🐮</div>
+
+    <div class="container">
+        <header>
+            <h1>🐮 Умная ферма - Полная версия</h1>
+            <p class="subtitle">Будильники и наблюдение за коровами в одной системе</p>
+            <p class="subtitle">Сделано в Уральском аграрном университете</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="alarms">⏰ Будильники</button>
+            <button class="tab" data-tab="observation">👁️ Наблюдение за коровами</button>
+        </div>
+        
+        <div class="tab-content active" id="alarms-content">
+            <!-- ДОБАВЛЕНА ПАНЕЛЬ ПОИСКА -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="cow-search" placeholder="🔍 Поиск коровы по имени, номеру или статусу...">
+                    <button class="search-btn" id="search-btn">Найти</button>
+                </div>
+                <div class="search-results-info" id="search-results-info">
+                    Введите имя, номер или статус коровы для поиска
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="cows-container">
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">Все коровы</button>
+                        <button class="filter-btn" data-filter="alarm-now">Срочно! 🚨</button>
+                        <button class="filter-btn" data-filter="alarm-critical">Скоро пора</button>
+                        <button class="filter-btn" data-filter="alarm-warning">Внимание</button>
+                        <button class="filter-btn" data-filter="alarm-active">Активные</button>
+                    </div>
+                    
+                    <div class="cows-grid" id="cows-grid">
+                        <!-- Карточки коров будут здесь -->
+                    </div>
+                </div>
+                
+                <div class="control-panel">
+                    <div class="panel-section">
+                        <div class="quick-add">
+                            <button class="quick-add-btn" id="quick-add-btn">
+                                🐄 + Добавить корову
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">Добавить новую корову</h3>
+                        <div class="add-cow-form" id="add-cow-form">
+                            <div class="form-group">
+                                <label class="form-label">Имя коровы</label>
+                                <input type="text" class="form-input" id="cow-name" placeholder="Например, Бурёнка">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Установить время</label>
+                                <div class="time-inputs">
+                                    <div class="time-input-group">
+                                        <input type="number" class="time-input" id="days-input" min="0" max="365" value="0" placeholder="0">
+                                        <div class="time-label">Дней</div>
+                                    </div>
+                                    <div class="time-input-group">
+                                        <input type="number" class="time-input" id="hours-input" min="0" max="23" value="0" placeholder="0">
+                                        <div class="time-label">Часов</div>
+                                    </div>
+                                    <div class="time-input-group">
+                                        <input type="number" class="time-input" id="minutes-input" min="0" max="59" value="0" placeholder="0">
+                                        <div class="time-label">Минут</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="quick-time-buttons">
+                                <button type="button" class="quick-time-btn" data-days="0" data-hours="1" data-minutes="0">1 час</button>
+                                <button type="button" class="quick-time-btn" data-days="0" data-hours="6" data-minutes="0">6 часов</button>
+                                <button type="button" class="quick-time-btn" data-days="1" data-hours="0" data-minutes="0">1 день</button>
+                                <button type="button" class="quick-time-btn" data-days="3" data-hours="0" data-minutes="0">3 дня</button>
+                                <button type="button" class="quick-time-btn" data-days="7" data-hours="0" data-minutes="0">7 дней</button>
+                                <button type="button" class="quick-time-btn" data-days="21" data-hours="0" data-minutes="0">21 день</button>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn primary" id="save-cow-btn">Создать будильник</button>
+                                <button class="btn secondary" id="cancel-cow-btn">Отмена</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">Настройки звука</h3>
+                        <div class="sound-controls">
+                            <div class="sound-toggle">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sound-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span id="sound-status">Звук включен</span>
+                            </div>
+                            <button class="sound-test-btn" id="sound-test-btn">Проверить звук</button>
+                        </div>
+                    </div>
+
+                    <!-- ОБНОВЛЕНА ПАНЕЛЬ TELEGRAM С УПРАВЛЕНИЕМ ПОЛЬЗОВАТЕЛЯМИ -->
+                    <div class="panel-section">
+                        <h3 class="panel-title">📱 Telegram уведомления</h3>
+                        <div class="sound-controls">
+                            <button class="sound-test-btn" onclick="testTelegramNotification()">
+                                🔔 Тест уведомления (всем)
+                            </button>
+                            
+                            <div class="users-management">
+                                <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; color: #2c3e50;">
+                                    👥 Управление пользователями
+                                </div>
+                                
+                                <div class="users-list" id="users-list">
+                                    <!-- Список пользователей будет здесь -->
+                                </div>
+                                
+                                <div class="add-user-form">
+                                    <input type="text" class="user-name-input" id="new-user-name" placeholder="Имя пользователя">
+                                    <input type="text" class="user-chat-id-input" id="new-user-chat-id" placeholder="Chat ID">
+                                    <button class="add-user-btn" onclick="addTelegramUser()">+ Добавить</button>
+                                </div>
+                                
+                                <div class="users-stats">
+                                    <span id="users-count">Пользователей: 0</span>
+                                    <span id="active-users">Активных: 0</span>
+                                </div>
+                                
+                                <button class="mass-notification-btn" onclick="sendMassTestNotification()">
+                                    📢 Тест массового уведомления
+                                </button>
+                            </div>
+                            
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 10px; text-align: center;">
+                                Уведомления приходят когда статус "ПОРА!" всем пользователям
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-section">
+                        <h3 class="panel-title">Статистика стада</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="total-cows">0</div>
+                                <div class="stat-label">Всего коров</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="active-alarms">0</div>
+                                <div class="stat-label">Активные будильники</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="alarm-now-count">0</div>
+                                <div class="stat-label">Срочно!</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="next-alarm">-</div>
+                                <div class="stat-label">Следующий будильник</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="observation-content">
+            <div class="observation-content">
+                <div class="cameras-grid">
+                    <div class="camera-card">
+                        <div class="camera-header">
+                            <div class="camera-title">📹 Камера 1 - Основной загон</div>
+                            <div class="camera-status">Онлайн</div>
+                        </div>
+                        <div class="camera-preview" id="camera-preview-1">
+                            <div class="camera-placeholder">Запустите камеру для просмотра</div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="camera-btn primary" onclick="startCamera(1)">Запустить камеру</button>
+                            <button class="camera-btn secondary" onclick="stopCamera(1)">Остановить</button>
+                        </div>
+                    </div>
+                    
+                    <div class="camera-card">
+                        <div class="camera-header">
+                            <div class="camera-title">📹 Камера 2 - Зона кормления</div>
+                            <div class="camera-status">Онлайн</div>
+                        </div>
+                        <div class="camera-preview" id="camera-preview-2">
+                            <div class="camera-placeholder">Запустите камеру для просмотра</div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="camera-btn primary" onclick="startCamera(2)">Запустить камеру</button>
+                            <button class="camera-btn secondary" onclick="stopCamera(2)">Остановить</button>
+                        </div>
+                    </div>
+                    
+                    <div class="camera-card">
+                        <div class="camera-header">
+                            <div class="camera-title">📹 Камера 3 - Ветеринарная зона</div>
+                            <div class="camera-status">Онлайн</div>
+                        </div>
+                        <div class="camera-preview" id="camera-preview-3">
+                            <div class="camera-placeholder">Запустите камеру для просмотра</div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="camera-btn primary" onclick="startCamera(3)">Запустить камеру</button>
+                            <button class="camera-btn secondary" onclick="stopCamera(3)">Остановить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <div class="analysis-title">📝 Комментарии и анализ состояния</div>
+                    <div class="comments-grid" id="comments-container">
+                        <!-- Комментарии будут здесь -->
+                    </div>
+                </div>
+                
+                <div class="export-section">
+                    <div class="export-title">📤 Выгрузка данных</div>
+                    <div class="export-buttons">
+                        <button class="export-btn excel" onclick="FarmData.exportToExcel()">
+                            📊 Excel отчет
+                        </button>
+                        <button class="export-btn text" onclick="FarmData.exportToText()">
+                            📝 Текстовый отчет
+                        </button>
+                        <button class="export-btn all" onclick="FarmData.exportAllData()">
+                            💾 Все данные (JSON)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="cow-cards-section">
+                    <div class="cow-cards-title">📋 Карточки коров</div>
+                    <div class="cow-cards-grid" id="cow-cards-container">
+                        <!-- Карточки профилей будут здесь -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Модальные окна -->
+        <div class="modal" id="restart-modal">
+            <div class="modal-content">
+                <div class="modal-title">🔄 Перезапустить будильник</div>
+                <div class="form-group">
+                    <label class="form-label">Для коровы: <span class="modal-cow-name" id="modal-cow-name"></span></label>
+                    <div class="time-inputs">
+                        <div class="time-input-group">
+                            <input type="number" class="time-input" id="restart-days" min="0" max="365" value="0" placeholder="0">
+                            <div class="time-label">Дней</div>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" class="time-input" id="restart-hours" min="0" max="23" value="0" placeholder="0">
+                            <div class="time-label">Часов</div>
+                        </div>
+                        <div class="time-input-group">
+                            <input type="number" class="time-input" id="restart-minutes" min="0" max="59" value="0" placeholder="0">
+                            <div class="time-label">Минут</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-time-buttons">
+                    <button type="button" class="quick-time-btn" data-days="0" data-hours="1" data-minutes="0">1 час</button>
+                    <button type="button" class="quick-time-btn" data-days="0" data-hours="6" data-minutes="0">6 часов</button>
+                    <button type="button" class="quick-time-btn" data-days="1" data-hours="0" data-minutes="0">1 день</button>
+                    <button type="button" class="quick-time-btn" data-days="3" data-hours="0" data-minutes="0">3 дня</button>
+                    <button type="button" class="quick-time-btn" data-days="7" data-hours="0" data-minutes="0">7 дней</button>
+                    <button type="button" class="quick-time-btn" data-days="21" data-hours="0" data-minutes="0">21 день</button>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="modal-btn primary" id="confirm-restart-btn">Запустить таймер</button>
+                    <button class="modal-btn secondary" id="cancel-restart-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal" id="edit-profile-modal">
+            <div class="modal-content">
+                <div class="modal-title">✏️ Редактировать профиль коровы</div>
+                <div class="form-group">
+                    <label class="form-label">Имя коровы</label>
+                    <input type="text" class="form-input" id="edit-cow-name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Возраст</label>
+                    <input type="text" class="form-input" id="edit-cow-age" placeholder="Например, 4 года">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Вес (кг)</label>
+                    <input type="number" class="form-input" id="edit-cow-weight">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Болезни и проблемы</label>
+                    <textarea class="form-input form-textarea" id="edit-cow-diseases" placeholder="Опишите заболевания или проблемы..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Последнее осеменение</label>
+                    <input type="date" class="form-input" id="edit-cow-last-insemination">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Биологический цикл (дней)</label>
+                    <input type="number" class="form-input" id="edit-cow-cycle" min="18" max="24" value="21">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Индивидуальные особенности</label>
+                    <textarea class="form-input form-textarea" id="edit-cow-features" placeholder="Особенности поведения, предпочтения..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn primary" id="save-profile-btn">Сохранить</button>
+                    <button class="modal-btn secondary" id="cancel-edit-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Элемент для звукового оповещения -->
+    <audio id="alarm-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/250/250-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ==================== РАСШИРЕННАЯ TELEGRAM BOT ИНТЕГРАЦИЯ С МНОГОПОЛЬЗОВАТЕЛЬСКОЙ СИСТЕМОЙ ====================
+        const TelegramBot = {
+            // НАСТРОЙКИ: ТВОИ ДАННЫЕ
+            botToken: '8214475633:AAGJih56Xi8ozYOiRHCCCm_QVUYTb6YreI8',
+            users: [], // Массив пользователей вместо одного chatId
+            
+            // Улучшенная система отслеживания уведомлений
+            sentNotifications: new Map(),
+            notificationQueue: [],
+            isSending: false,
+            
+            init() {
+                console.log('Telegram Bot инициализирован');
+                this.loadUsers();
+                this.loadSentNotifications();
+                // Запускаем обработчик очереди
+                this.processQueue();
+                this.renderUsersList();
+            },
+            
+            loadUsers() {
+                try {
+                    const saved = localStorage.getItem('telegramUsers');
+                    if (saved) {
+                        this.users = JSON.parse(saved);
+                    } else {
+                        // Миграция со старой системы (один пользователь)
+                        const oldChatId = localStorage.getItem('telegramChatId');
+                        if (oldChatId) {
+                            this.users = [{
+                                id: 1,
+                                name: 'Основной пользователь',
+                                chatId: oldChatId,
+                                isActive: true,
+                                createdAt: new Date().toISOString()
+                            }];
+                            this.saveUsers();
+                            localStorage.removeItem('telegramChatId'); // Удаляем старые данные
+                        }
+                    }
+                } catch (e) {
+                    console.log('Ошибка загрузки пользователей:', e);
+                    this.users = [];
+                }
+            },
+            
+            saveUsers() {
+                try {
+                    localStorage.setItem('telegramUsers', JSON.stringify(this.users));
+                } catch (e) {
+                    console.log('Ошибка сохранения пользователей:', e);
+                }
+            },
+            
+            loadSentNotifications() {
+                try {
+                    const saved = localStorage.getItem('telegramSentNotifications');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        this.sentNotifications = new Map(data);
+                    }
+                } catch (e) {
+                    console.log('Ошибка загрузки уведомлений:', e);
+                    this.sentNotifications = new Map();
+                }
+            },
+            
+            saveSentNotifications() {
+                try {
+                    localStorage.setItem('telegramSentNotifications', 
+                        JSON.stringify([...this.sentNotifications]));
+                } catch (e) {
+                    console.log('Ошибка сохранения уведомлений:', e);
+                }
+            },
+            
+            // Добавление нового пользователя
+            addUser(name, chatId) {
+                if (!name.trim() || !chatId.trim()) {
+                    alert('Введите имя и Chat ID пользователя');
+                    return false;
+                }
+                
+                // Проверяем, нет ли уже пользователя с таким Chat ID
+                if (this.users.find(user => user.chatId === chatId.trim())) {
+                    alert('Пользователь с таким Chat ID уже существует');
+                    return false;
+                }
+                
+                const newUser = {
+                    id: Date.now(),
+                    name: name.trim(),
+                    chatId: chatId.trim(),
+                    isActive: true,
+                    createdAt: new Date().toISOString()
+                };
+                
+                this.users.push(newUser);
+                this.saveUsers();
+                this.renderUsersList();
+                
+                // Тестируем уведомление для нового пользователя
+                this.sendTestNotificationToUser(newUser);
+                
+                return true;
+            },
+            
+            // Удаление пользователя
+            removeUser(userId) {
+                if (confirm('Удалить этого пользователя?')) {
+                    this.users = this.users.filter(user => user.id !== userId);
+                    this.saveUsers();
+                    this.renderUsersList();
+                }
+            },
+            
+            // Тестирование уведомления для конкретного пользователя
+            testUserNotification(userId) {
+                const user = this.users.find(u => u.id === userId);
+                if (user) {
+                    this.sendTestNotificationToUser(user);
+                }
+            },
+            
+            // Отправка тестового уведомления пользователю
+            sendTestNotificationToUser(user) {
+                const testMessage = `🔔 <b>ТЕСТ УВЕДОМЛЕНИЯ</b>\n\n` +
+                                   `✅ Telegram Bot работает!\n` +
+                                   `👋 Привет, ${user.name}!\n` +
+                                   `🐮 Умная ферма подключена\n` +
+                                   `⏰ Вы получите уведомление когда статус будет "ПОРА!"\n` +
+                                   `📅 ${new Date().toLocaleString('ru-RU')}`;
+                
+                this.sendMessageToUser(testMessage, user);
+                alert(`📱 Тестовое сообщение отправлено пользователю ${user.name}!`);
+            },
+            
+            // Отправка сообщения конкретному пользователю
+            async sendMessageToUser(text, user, priority = false) {
+                if (!this.botToken || !user.chatId || !user.isActive) {
+                    return false;
+                }
+                
+                const messageItem = { 
+                    text, 
+                    priority, 
+                    chatId: user.chatId,
+                    userName: user.name,
+                    timestamp: Date.now() 
+                };
+                
+                if (priority) {
+                    this.notificationQueue.unshift(messageItem);
+                } else {
+                    this.notificationQueue.push(messageItem);
+                }
+                
+                return true;
+            },
+            
+            // Улучшенная отправка сообщений с очередью (для всех активных пользователей)
+            async sendMessageToAllUsers(text, priority = false) {
+                const activeUsers = this.users.filter(user => user.isActive);
+                if (activeUsers.length === 0) {
+                    console.log('Нет активных пользователей для отправки уведомлений');
+                    return false;
+                }
+                
+                let successCount = 0;
+                for (const user of activeUsers) {
+                    const success = await this.sendMessageToUser(text, user, priority);
+                    if (success) successCount++;
+                }
+                
+                console.log(`Уведомления отправлены ${successCount} из ${activeUsers.length} пользователей`);
+                return successCount > 0;
+            },
+            
+            // Обработчик очереди сообщений
+            async processQueue() {
+                if (this.isSending || this.notificationQueue.length === 0) {
+                    setTimeout(() => this.processQueue(), 1000);
+                    return;
+                }
+                
+                this.isSending = true;
+                const messageItem = this.notificationQueue.shift();
+                
+                try {
+                    const url = `https://api.telegram.org/bot${this.botToken}/sendMessage`;
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: messageItem.chatId,
+                            text: messageItem.text,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    if (result.ok) {
+                        console.log(`Сообщение отправлено пользователю ${messageItem.userName}`);
+                    } else {
+                        console.error(`Ошибка Telegram для ${messageItem.userName}:`, result);
+                        // Если ошибка, пробуем отправить позже (макс 3 попытки)
+                        if (messageItem.attempts < 3) {
+                            messageItem.attempts = (messageItem.attempts || 0) + 1;
+                            this.notificationQueue.unshift(messageItem);
+                        }
+                    }
+                } catch (error) {
+                    console.error(`Ошибка отправки для ${messageItem.userName}:`, error);
+                    // Пробуем отправить позже
+                    if (messageItem.attempts < 3) {
+                        messageItem.attempts = (messageItem.attempts || 0) + 1;
+                        this.notificationQueue.unshift(messageItem);
+                    }
+                }
+                
+                this.isSending = false;
+                setTimeout(() => this.processQueue(), 1500); // Задержка 1.5 сек между сообщениями
+            },
+            
+            // Улучшенная проверка и отправка уведомлений о готовности всем пользователям
+            checkAndSendReadyNotification(cow) {
+                // Отправляем уведомление только когда статус "ПОРА!"
+                if (cow.status === 'alarm-now') {
+                    const notificationId = `cow_${cow.id}_ready`;
+                    const lastSent = this.sentNotifications.get(notificationId);
+                    
+                    // Проверяем, не отправляли ли уже уведомление в последние 2 минуты
+                    if (!lastSent || (Date.now() - lastSent) > 120000) {
+                        console.log(`Отправляем уведомление для коровы: ${cow.name} (статус: ПОРА!) всем пользователям`);
+                        
+                        const message = `🚨 <b>ПОРА ПРОВОДИТЬ ОСЕМЕНЕНИЕ!</b>\n\n` +
+                                       `🐮 <b>${cow.name}</b>\n` +
+                                       `⏰ Статус: <b>ПОРА!</b>\n` +
+                                       `📅 Время: ${new Date().toLocaleString('ru-RU')}\n\n` +
+                                       `🔬 <i>Корова готова к осеменению!</i>\n` +
+                                       `📋 Срочно проверьте состояние коровы и приступайте к работе.`;
+                        
+                        // Отправляем всем активным пользователям с высоким приоритетом
+                        this.sendMessageToAllUsers(message, true);
+                        
+                        // Сохраняем время отправки
+                        this.sentNotifications.set(notificationId, Date.now());
+                        this.saveSentNotifications();
+                        
+                        return true;
+                    }
+                }
+                return false;
+            },
+            
+            // Очистка уведомлений при перезапуске таймера
+            clearCowNotification(cowId) {
+                const notificationId = `cow_${cowId}_ready`;
+                if (this.sentNotifications.has(notificationId)) {
+                    this.sentNotifications.delete(notificationId);
+                    this.saveSentNotifications();
+                    console.log(`Уведомление для коровы ${cowId} очищено`);
+                }
+            },
+            
+            // Отправка уведомления о добавлении новой коровы всем пользователям
+            sendNewCowNotification(cowName, timeText) {
+                const activeUsers = this.users.filter(user => user.isActive);
+                if (activeUsers.length === 0) return false;
+                
+                const message = `✅ <b>НОВЫЙ БУДИЛЬНИК УСТАНОВЛЕН</b>\n\n` +
+                               `🐮 Корова: <b>${cowName}</b>\n` +
+                               `⏰ Время до охоты: <b>${timeText}</b>\n` +
+                               `📅 Установлено: ${new Date().toLocaleString('ru-RU')}\n\n` +
+                               `🔔 Вы получите уведомление, когда корова будет готова к осеменению.`;
+                
+                return this.sendMessageToAllUsers(message);
+            },
+            
+            // Отправка уведомления о перезапуске таймера всем пользователям
+            sendRestartNotification(cowName, timeText) {
+                const activeUsers = this.users.filter(user => user.isActive);
+                if (activeUsers.length === 0) return false;
+                
+                const message = `🔄 <b>ТАЙМЕР ПЕРЕЗАПУЩЕН</b>\n\n` +
+                               `🐮 Корова: <b>${cowName}</b>\n` +
+                               `⏰ Новое время: <b>${timeText}</b>\n` +
+                               `📅 ${new Date().toLocaleString('ru-RU')}`;
+                
+                return this.sendMessageToAllUsers(message);
+            },
+            
+            // Массовая проверка всех коров
+            checkAllCows(cows) {
+                cows.forEach(cow => {
+                    if (cow.isActive) {
+                        this.checkAndSendReadyNotification(cow);
+                    }
+                });
+            },
+            
+            // Рендеринг списка пользователей
+            renderUsersList() {
+                const usersList = document.getElementById('users-list');
+                const usersCount = document.getElementById('users-count');
+                const activeUsers = document.getElementById('active-users');
+                
+                if (!usersList) return;
+                
+                const activeUsersCount = this.users.filter(user => user.isActive).length;
+                
+                if (usersCount) usersCount.textContent = `Пользователей: ${this.users.length}`;
+                if (activeUsers) activeUsers.textContent = `Активных: ${activeUsersCount}`;
+                
+                if (this.users.length === 0) {
+                    usersList.innerHTML = `
+                        <div style="text-align: center; padding: 20px; color: #666;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">👥</div>
+                            <div>Нет добавленных пользователей</div>
+                            <div style="font-size: 0.8rem; margin-top: 5px;">Добавьте первого пользователя</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                usersList.innerHTML = this.users.map(user => `
+                    <div class="user-item">
+                        <div class="user-info">
+                            <div class="user-name">${user.name} ${user.isActive ? '✅' : '❌'}</div>
+                            <div class="user-chat-id">ID: ${user.chatId}</div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="user-btn test" onclick="TelegramBot.testUserNotification(${user.id})">
+                                Тест
+                            </button>
+                            <button class="user-btn delete" onclick="TelegramBot.removeUser(${user.id})">
+                                Удалить
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        };
+
+        // Функции для работы с интерфейсом
+        function addTelegramUser() {
+            const name = document.getElementById('new-user-name').value;
+            const chatId = document.getElementById('new-user-chat-id').value;
+            
+            if (TelegramBot.addUser(name, chatId)) {
+                document.getElementById('new-user-name').value = '';
+                document.getElementById('new-user-chat-id').value = '';
+                document.getElementById('new-user-name').focus();
+            }
+        }
+
+        function testTelegramNotification() {
+            if (TelegramBot.users.length === 0) {
+                alert('Сначала добавьте пользователей!');
+                return;
+            }
+            
+            const activeUsers = TelegramBot.users.filter(user => user.isActive);
+            if (activeUsers.length === 0) {
+                alert('Нет активных пользователей!');
+                return;
+            }
+            
+            TelegramBot.sendMessageToAllUsers(`🔔 <b>МАССОВЫЙ ТЕСТ УВЕДОМЛЕНИЯ</b>\n\n` +
+                `✅ Телеграм бот работает корректно!\n` +
+                `👥 Уведомление получат: ${activeUsers.length} пользователей\n` +
+                `🐮 Система умной фермы готова к работе\n` +
+                `📅 ${new Date().toLocaleString('ru-RU')}`);
+            
+            alert(`📢 Тестовое уведомление отправлено ${activeUsers.length} пользователям!`);
+        }
+
+        function sendMassTestNotification() {
+            testTelegramNotification();
+        }
+
+        // Инициализация Telegram Bot при загрузке
+        TelegramBot.init();
+
+        // ==================== СИСТЕМА ПОИСКА ====================
+        const SearchSystem = {
+            currentSearchTerm: '',
+            isSearching: false,
+            
+            init() {
+                this.setupSearchListeners();
+            },
+            
+            setupSearchListeners() {
+                const searchInput = document.getElementById('cow-search');
+                const searchBtn = document.getElementById('search-btn');
+                
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        if (e.target.value.trim() === '') {
+                            this.clearSearch();
+                        }
+                    });
+                    
+                    searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.performSearch();
+                        }
+                    });
+                }
+                
+                if (searchBtn) {
+                    searchBtn.addEventListener('click', () => this.performSearch());
+                }
+            },
+            
+            performSearch() {
+                const searchInput = document.getElementById('cow-search');
+                if (!searchInput) return;
+                
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                
+                if (searchTerm === '') {
+                    this.clearSearch();
+                    return;
+                }
+                
+                this.currentSearchTerm = searchTerm;
+                this.isSearching = true;
+                
+                // Обновляем информацию о результатах поиска
+                this.updateSearchInfo();
+                
+                // Перерисовываем коров с учетом поиска
+                FarmData.renderAlarms('search');
+            },
+            
+            clearSearch() {
+                this.currentSearchTerm = '';
+                this.isSearching = false;
+                
+                const searchInput = document.getElementById('cow-search');
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+                
+                this.updateSearchInfo();
+                FarmData.renderAlarms('all');
+            },
+            
+            updateSearchInfo() {
+                const infoElement = document.getElementById('search-results-info');
+                if (!infoElement) return;
+                
+                if (this.isSearching && this.currentSearchTerm) {
+                    const results = this.getSearchResults();
+                    infoElement.innerHTML = `Найдено коров: <strong>${results.length}</strong> по запросу "<strong>${this.currentSearchTerm}</strong>" 
+                    <button class="clear-search" onclick="SearchSystem.clearSearch()">Очистить поиск</button>`;
+                } else {
+                    infoElement.textContent = 'Введите имя, номер или статус коровы для поиска';
+                }
+            },
+            
+            getSearchResults() {
+                if (!this.isSearching || !this.currentSearchTerm) {
+                    return FarmData.cows;
+                }
+                
+                const searchTerm = this.currentSearchTerm.toLowerCase();
+                
+                return FarmData.cows.filter(cow => {
+                    // Поиск по имени
+                    if (cow.name.toLowerCase().includes(searchTerm)) {
+                        return true;
+                    }
+                    
+                    // Поиск по номеру (ID)
+                    if (cow.id.toString().includes(searchTerm)) {
+                        return true;
+                    }
+                    
+                    // Поиск по статусу
+                    const statusText = FarmData.getStatusText(cow.status).toLowerCase();
+                    if (statusText.includes(searchTerm)) {
+                        return true;
+                    }
+                    
+                    // Поиск по времени (например, "2 дня", "5 часов")
+                    const timeText = FarmData.formatTimeText(cow.days, cow.hours, cow.minutes).toLowerCase();
+                    if (timeText.includes(searchTerm)) {
+                        return true;
+                    }
+                    
+                    return false;
+                });
+            },
+            
+            highlightText(text, searchTerm) {
+                if (!this.isSearching || !searchTerm) return text;
+                
+                const regex = new RegExp(`(${this.escapeRegex(searchTerm)})`, 'gi');
+                return text.replace(regex, '<span class="search-highlight">$1</span>');
+            },
+            
+            escapeRegex(string) {
+                return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+        };
+
+        // Улучшенная версия FarmData с поддержкой поиска
+        const FarmData = {
+            cows: [],
+            profiles: {},
+            comments: {},
+            settings: {
+                soundEnabled: true,
+                soundPlaying: false,
+                telegramEnabled: true
+            },
+            
+            init() {
+                this.loadFromStorage();
+                this.setupEventListeners();
+                this.startTimers();
+                this.renderAlarms();
+                
+                // Запускаем периодическую проверку всех коров
+                setInterval(() => {
+                    TelegramBot.checkAllCows(this.cows);
+                }, 10000); // Проверка каждые 10 секунд
+            },
+            
+            loadFromStorage() {
+                try {
+                    const savedData = localStorage.getItem('farmData');
+                    if (savedData) {
+                        const data = JSON.parse(savedData);
+                        this.cows = data.cows || [];
+                        this.profiles = data.profiles || {};
+                        this.comments = data.comments || {};
+                        this.settings = data.settings || this.settings;
+                    }
+                } catch (e) {
+                    console.log('Ошибка загрузки данных:', e);
+                    this.cows = [];
+                    this.profiles = {};
+                    this.comments = {};
+                }
+            },
+            
+            saveToStorage() {
+                try {
+                    const data = {
+                        cows: this.cows,
+                        profiles: this.profiles,
+                        comments: this.comments,
+                        settings: this.settings
+                    };
+                    localStorage.setItem('farmData', JSON.stringify(data));
+                } catch (e) {
+                    console.log('Ошибка сохранения данных:', e);
+                }
+            },
+            
+            setupEventListeners() {
+                // Основные обработчики событий
+                document.getElementById('save-cow-btn').addEventListener('click', () => this.addCow());
+                document.getElementById('cancel-cow-btn').addEventListener('click', () => this.hideCowForm());
+                document.getElementById('quick-add-btn').addEventListener('click', () => this.showCowForm());
+                
+                document.getElementById('confirm-restart-btn').addEventListener('click', () => this.confirmRestart());
+                document.getElementById('cancel-restart-btn').addEventListener('click', () => this.hideRestartModal());
+                document.getElementById('save-profile-btn').addEventListener('click', () => this.saveCowProfile());
+                document.getElementById('cancel-edit-btn').addEventListener('click', () => this.closeEditModal());
+                
+                document.getElementById('sound-toggle').addEventListener('change', (e) => this.toggleSound(e.target.checked));
+                document.getElementById('sound-test-btn').addEventListener('click', () => this.playTestSound());
+                
+                // Быстрые кнопки времени
+                document.querySelectorAll('.quick-time-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const days = this.dataset.days;
+                        const hours = this.dataset.hours;
+                        const minutes = this.dataset.minutes;
+                        
+                        if (document.getElementById('restart-modal').classList.contains('show')) {
+                            document.getElementById('restart-days').value = days;
+                            document.getElementById('restart-hours').value = hours;
+                            document.getElementById('restart-minutes').value = minutes;
+                        } else {
+                            document.getElementById('days-input').value = days;
+                            document.getElementById('hours-input').value = hours;
+                            document.getElementById('minutes-input').value = minutes;
+                        }
+                    });
+                });
+                
+                // Фильтры
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        this.renderAlarms(btn.dataset.filter);
+                    });
+                });
+                
+                // Вкладки
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabId = tab.dataset.tab + '-content';
+                        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                        tab.classList.add('active');
+                        document.getElementById(tabId).classList.add('active');
+                        
+                        if (tabId === 'observation-content') {
+                            this.renderObservationData();
+                        }
+                    });
+                });
+            },
+            
+            startTimers() {
+                setInterval(() => {
+                    this.updateAllTimers();
+                    this.updateStats();
+                }, 1000);
+            },
+            
+            addCow() {
+                const name = document.getElementById('cow-name').value.trim();
+                const days = parseInt(document.getElementById('days-input').value) || 0;
+                const hours = parseInt(document.getElementById('hours-input').value) || 0;
+                const minutes = parseInt(document.getElementById('minutes-input').value) || 0;
+
+                if (!name) {
+                    alert('Введите имя коровы');
+                    return;
+                }
+
+                const totalTime = (days * 24 * 60 * 60 * 1000) + 
+                                (hours * 60 * 60 * 1000) + 
+                                (minutes * 60 * 1000);
+
+                if (totalTime <= 0) {
+                    alert('Установите время больше 0');
+                    return;
+                }
+
+                const now = new Date();
+                const endDate = new Date(now.getTime() + totalTime);
+
+                const cow = {
+                    id: Date.now(),
+                    name: name,
+                    days: days,
+                    hours: hours,
+                    minutes: minutes,
+                    totalTime: totalTime,
+                    startDate: now.toISOString(),
+                    endDate: endDate.toISOString(),
+                    createdAt: now.toISOString(),
+                    isActive: true,
+                    notificationSent: false // Флаг отправки уведомления
+                };
+
+                this.cows.push(cow);
+                
+                if (!this.profiles[cow.id]) {
+                    this.profiles[cow.id] = {
+                        name: name,
+                        age: '',
+                        weight: '',
+                        diseases: '',
+                        lastInsemination: '',
+                        cycle: '21',
+                        features: ''
+                    };
+                }
+                
+                this.saveToStorage();
+                this.renderAlarms('all');
+                this.hideCowForm();
+                
+                const timeText = this.formatTimeText(days, hours, minutes);
+                alert(`Будильник для "${cow.name}" установлен на ${timeText}!`);
+                
+                // 👇 ОТПРАВКА УВЕДОМЛЕНИЯ В TELEGRAM ВСЕМ ПОЛЬЗОВАТЕЛЯМ
+                if (this.settings.telegramEnabled) {
+                    TelegramBot.sendNewCowNotification(cow.name, timeText);
+                }
+            },
+            
+            showCowForm() {
+                document.getElementById('add-cow-form').style.display = 'block';
+                document.getElementById('cow-name').value = '';
+                document.getElementById('days-input').value = '0';
+                document.getElementById('hours-input').value = '0';
+                document.getElementById('minutes-input').value = '0';
+                document.getElementById('cow-name').focus();
+            },
+            
+            hideCowForm() {
+                document.getElementById('add-cow-form').style.display = 'none';
+            },
+            
+            renderAlarms(filter = 'all') {
+                const grid = document.getElementById('cows-grid');
+                if (!grid) return;
+                
+                grid.innerHTML = '';
+
+                let cowsToRender = [];
+                
+                // Обработка поиска
+                if (filter === 'search') {
+                    cowsToRender = SearchSystem.getSearchResults();
+                } else if (filter === 'all') {
+                    cowsToRender = SearchSystem.isSearching ? 
+                        SearchSystem.getSearchResults() : 
+                        this.cows;
+                } else {
+                    cowsToRender = this.cows.filter(cow => cow.status === filter);
+                    
+                    // Если активен поиск, фильтруем и по поисковому запросу
+                    if (SearchSystem.isSearching) {
+                        const searchResults = SearchSystem.getSearchResults();
+                        const searchResultIds = new Set(searchResults.map(cow => cow.id));
+                        cowsToRender = cowsToRender.filter(cow => searchResultIds.has(cow.id));
+                    }
+                }
+
+                if (cowsToRender.length === 0) {
+                    this.renderNoResults();
+                    return;
+                }
+
+                cowsToRender.forEach(cow => {
+                    const cowCard = this.createCowCard(cow);
+                    grid.appendChild(cowCard);
+                });
+            },
+            
+            renderNoResults() {
+                const grid = document.getElementById('cows-grid');
+                if (!grid) return;
+                
+                let message = '';
+                let icon = '🐮';
+                
+                if (SearchSystem.isSearching) {
+                    message = `По запросу "<strong>${SearchSystem.currentSearchTerm}</strong>" ничего не найдено`;
+                    icon = '🔍';
+                } else {
+                    message = 'Пока нет коров. Добавьте первую корову, чтобы начать отслеживание';
+                    icon = '🐮';
+                }
+                
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: rgba(255, 255, 255, 0.9); border-radius: 20px; backdrop-filter: blur(10px);">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">${icon}</div>
+                        <div style="font-size: 1.5rem; color: #2c3e50; margin-bottom: 10px;">${SearchSystem.isSearching ? 'Ничего не найдено' : 'Пока нет коров'}</div>
+                        <div style="color: #666; margin-bottom: 30px;">${message}</div>
+                        ${!SearchSystem.isSearching ? '<button class="quick-add-btn" onclick="FarmData.showCowForm()">Добавить первую корову</button>' : ''}
+                        ${SearchSystem.isSearching ? '<button class="quick-add-btn" onclick="SearchSystem.clearSearch()">Показать всех коров</button>' : ''}
+                    </div>
+                `;
+            },
+            
+            createCowCard(cow) {
+                const card = document.createElement('div');
+                card.className = `cow-card ${cow.status || ''}`;
+                
+                // Подсветка текста при поиске
+                const displayName = SearchSystem.isSearching ? 
+                    SearchSystem.highlightText(cow.name, SearchSystem.currentSearchTerm) : 
+                    cow.name;
+                
+                card.innerHTML = `
+                    <div class="cow-header">
+                        <div class="cow-name">
+                            <span class="cow-emoji">🐮</span>
+                            ${displayName}
+                            ${SearchSystem.isSearching ? `<div style="font-size: 0.7rem; color: #666; margin-top: 5px;">ID: ${cow.id}</div>` : ''}
+                        </div>
+                        <div class="cow-status ${this.getStatusClass(cow.status)}">
+                            ${this.getStatusText(cow.status)}
+                        </div>
+                    </div>
+                    
+                    <div class="cow-timer">
+                        <div class="timer-time" data-cow-id="${cow.id}">--:--:--</div>
+                        <div class="timer-days" data-cow-id="${cow.id}">-- дней</div>
+                        <div class="timer-label">до следующей охоты</div>
+                    </div>
+                    
+                    <div class="cow-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Установлено:</span>
+                            <span class="detail-value">${this.formatTimeText(cow.days, cow.hours, cow.minutes)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Запущен:</span>
+                            <span class="detail-value">${this.formatDateTime(cow.startDate)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Завершится:</span>
+                            <span class="detail-value">${this.formatDateTime(cow.endDate)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cow-actions">
+                        <button class="action-btn restart" onclick="FarmData.showRestartModal(${cow.id})">
+                            🔄 Перезапустить
+                        </button>
+                        <button class="action-btn delete" onclick="FarmData.deleteCow(${cow.id})">
+                            🗑️ Удалить
+                        </button>
+                    </div>
+                `;
+                
+                return card;
+            },
+            
+            updateAllTimers() {
+                const now = new Date();
+                let hasStatusChange = false;
+                
+                this.cows.forEach(cow => {
+                    if (!cow.isActive) return;
+                    
+                    const endDate = new Date(cow.endDate);
+                    const timeDiff = endDate - now;
+                    
+                    const previousStatus = cow.status;
+                    let status = 'normal';
+                    
+                    if (timeDiff <= 0) {
+                        status = 'alarm-now';
+                    } else {
+                        const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                        if (days === 0) {
+                            status = 'alarm-critical';
+                        } else if (days < 3) {
+                            status = 'alarm-warning';
+                        } else if (days < 7) {
+                            status = 'alarm-active';
+                        }
+                    }
+                    
+                    // Проверяем, изменился ли статус на "ПОРА!"
+                    if (previousStatus !== 'alarm-now' && status === 'alarm-now') {
+                        hasStatusChange = true;
+                        console.log(`Статус коровы ${cow.name} изменился на ПОРА!`);
+                    }
+                    
+                    cow.status = status;
+                    this.updateCowTimer(cow.id, timeDiff);
+                    
+                    // 👇 ВАЖНО: Проверяем и отправляем уведомление когда статус меняется на "ПОРА!"
+                    if (this.settings.telegramEnabled && status === 'alarm-now') {
+                        TelegramBot.checkAndSendReadyNotification(cow);
+                    }
+                });
+                
+                const activeFilter = document.querySelector('.filter-btn.active');
+                if (activeFilter && activeFilter.dataset.filter !== 'all') {
+                    this.renderAlarms(activeFilter.dataset.filter);
+                }
+            },
+            
+            updateCowTimer(cowId, timeDiff) {
+                const timerElement = document.querySelector(`.timer-time[data-cow-id="${cowId}"]`);
+                if (!timerElement) return;
+
+                if (timeDiff <= 0) {
+                    const cow = this.cows.find(c => c.id === cowId);
+                    if (cow && cow.isActive && timeDiff > -1000 && timeDiff <= 0) {
+                        this.playAlarmSound();
+                    }
+                    
+                    timerElement.textContent = 'ПОРА!';
+                    timerElement.style.color = '#ff4757';
+                    
+                    const daysElement = timerElement.nextElementSibling;
+                    if (daysElement) {
+                        daysElement.textContent = 'Время пришло!';
+                        daysElement.style.color = '#ff4757';
+                    }
+                } else {
+                    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+                    timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    timerElement.style.color = '#2c3e50';
+                    
+                    const daysElement = timerElement.nextElementSibling;
+                    if (daysElement) {
+                        daysElement.textContent = `${days} ${this.getDayText(days)}`;
+                        daysElement.style.color = '#666';
+                    }
+                }
+            },
+            
+            playAlarmSound() {
+                if (!this.settings.soundEnabled) return;
+                
+                const alarmSound = document.getElementById('alarm-sound');
+                if (alarmSound) {
+                    document.getElementById('sound-test-btn').classList.add('playing-sound');
+                    this.settings.soundPlaying = true;
+                    
+                    alarmSound.currentTime = 0;
+                    alarmSound.play().catch(e => console.log('Ошибка воспроизведения звука:', e));
+                    
+                    setTimeout(() => {
+                        document.getElementById('sound-test-btn').classList.remove('playing-sound');
+                        this.settings.soundPlaying = false;
+                    }, 2000);
+                }
+            },
+            
+            playTestSound() {
+                if (this.settings.soundEnabled) {
+                    this.playAlarmSound();
+                } else {
+                    alert('🔇 Звук отключен!');
+                }
+            },
+            
+            showRestartModal(cowId) {
+                const cow = this.cows.find(c => c.id === cowId);
+                if (!cow) return;
+
+                this.currentEditingCow = cowId;
+                document.getElementById('modal-cow-name').textContent = cow.name;
+                document.getElementById('restart-days').value = cow.days || 0;
+                document.getElementById('restart-hours').value = cow.hours || 0;
+                document.getElementById('restart-minutes').value = cow.minutes || 0;
+                document.getElementById('restart-modal').classList.add('show');
+                document.getElementById('restart-days').focus();
+            },
+            
+            hideRestartModal() {
+                document.getElementById('restart-modal').classList.remove('show');
+                this.currentEditingCow = null;
+            },
+            
+            confirmRestart() {
+                const days = parseInt(document.getElementById('restart-days').value) || 0;
+                const hours = parseInt(document.getElementById('restart-hours').value) || 0;
+                const minutes = parseInt(document.getElementById('restart-minutes').value) || 0;
+
+                const totalTime = (days * 24 * 60 * 60 * 1000) + 
+                                (hours * 60 * 60 * 1000) + 
+                                (minutes * 60 * 1000);
+
+                if (totalTime <= 0) {
+                    alert('Установите время больше 0');
+                    return;
+                }
+
+                const cow = this.cows.find(c => c.id === this.currentEditingCow);
+                if (!cow) return;
+
+                const now = new Date();
+                const endDate = new Date(now.getTime() + totalTime);
+
+                cow.days = days;
+                cow.hours = hours;
+                cow.minutes = minutes;
+                cow.totalTime = totalTime;
+                cow.startDate = now.toISOString();
+                cow.endDate = endDate.toISOString();
+                cow.isActive = true;
+                cow.notificationSent = false; // Сбрасываем флаг уведомления
+
+                // 👇 ОЧИСТКА УВЕДОМЛЕНИЙ ПРИ ПЕРЕЗАПУСКЕ
+                TelegramBot.clearCowNotification(cow.id);
+
+                this.saveToStorage();
+                this.renderAlarms();
+                this.hideRestartModal();
+                
+                const timeText = this.formatTimeText(days, hours, minutes);
+                alert(`Будильник для "${cow.name}" установлен на ${timeText}!`);
+                
+                if (this.settings.telegramEnabled) {
+                    TelegramBot.sendRestartNotification(cow.name, timeText);
+                }
+            },
+            
+            deleteCow(cowId) {
+                const cow = this.cows.find(c => c.id === cowId);
+                if (confirm(`Удалить корову "${cow.name}"?`)) {
+                    this.cows = this.cows.filter(cow => cow.id !== cowId);
+                    this.saveToStorage();
+                    this.renderAlarms();
+                    alert(`Корова "${cow.name}" удалена`);
+                    
+                    // Очищаем уведомления для удаленной коровы
+                    TelegramBot.clearCowNotification(cowId);
+                }
+            },
+            
+            // ... остальные методы FarmData без изменений ...
+            
+            renderObservationData() {
+                this.renderComments();
+                this.renderCowCards();
+            },
+            
+            renderComments() {
+                const container = document.getElementById('comments-container');
+                if (!container) return;
+                
+                container.innerHTML = '';
+
+                this.cows.forEach(cow => {
+                    const commentCard = document.createElement('div');
+                    commentCard.className = 'comment-card';
+                    commentCard.innerHTML = `
+                        <div class="comment-header">
+                            <div class="cow-comment-name">🐮 ${cow.name}</div>
+                            <div class="comment-status status-${this.getReadinessStatus(cow)}">${this.getReadinessText(cow)}</div>
+                        </div>
+                        <div class="comment-text" id="comment-${cow.id}">
+                            ${this.comments[cow.id] || 'Нет комментариев'}
+                        </div>
+                        <textarea class="comment-input" placeholder="Добавить комментарий..." id="comment-input-${cow.id}"></textarea>
+                        <div class="comment-actions">
+                            <button class="camera-btn primary" onclick="FarmData.saveComment(${cow.id})">Сохранить</button>
+                            <button class="camera-btn secondary" onclick="FarmData.analyzeCow(${cow.id})">Анализ AI</button>
+                        </div>
+                    `;
+                    container.appendChild(commentCard);
+                });
+            },
+            
+            renderCowCards() {
+                const container = document.getElementById('cow-cards-container');
+                if (!container) return;
+                
+                container.innerHTML = '';
+
+                this.cows.forEach(cow => {
+                    const profile = this.profiles[cow.id] || {};
+                    const card = document.createElement('div');
+                    card.className = 'cow-profile-card';
+                    card.innerHTML = `
+                        <div class="profile-header">
+                            <div class="cow-profile-name">
+                                <span class="profile-emoji">🐮</span>
+                                ${cow.name}
+                            </div>
+                            <button class="profile-btn edit" onclick="FarmData.editCowProfile(${cow.id})">✏️ Редактировать</button>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Возраст:</span>
+                                <span class="detail-value">${profile.age || 'Не указан'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Вес:</span>
+                                <span class="detail-value">${profile.weight ? profile.weight + ' кг' : 'Не указан'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Болезни:</span>
+                                <span class="detail-value">${profile.diseases || 'Нет'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Последнее осеменение:</span>
+                                <span class="detail-value">${profile.lastInsemination ? this.formatDate(profile.lastInsemination) : 'Не указано'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Биологический цикл:</span>
+                                <span class="detail-value">${profile.cycle || '21'} дней</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Особенности:</span>
+                                <span class="detail-value">${profile.features || 'Не указаны'}</span>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            },
+            
+            saveComment(cowId) {
+                const commentInput = document.getElementById(`comment-input-${cowId}`);
+                const commentText = document.getElementById(`comment-${cowId}`);
+                
+                if (commentInput && commentInput.value.trim()) {
+                    this.comments[cowId] = commentInput.value;
+                    if (commentText) {
+                        commentText.textContent = commentInput.value;
+                    }
+                    commentInput.value = '';
+                    this.saveToStorage();
+                    alert('Комментарий сохранен!');
+                }
+            },
+            
+            editCowProfile(cowId) {
+                this.currentEditingCow = cowId;
+                const profile = this.profiles[cowId] || {};
+                const cow = this.cows.find(c => c.id === cowId);
+                
+                document.getElementById('edit-cow-name').value = cow?.name || '';
+                document.getElementById('edit-cow-age').value = profile.age || '';
+                document.getElementById('edit-cow-weight').value = profile.weight || '';
+                document.getElementById('edit-cow-diseases').value = profile.diseases || '';
+                document.getElementById('edit-cow-last-insemination').value = profile.lastInsemination || '';
+                document.getElementById('edit-cow-cycle').value = profile.cycle || '21';
+                document.getElementById('edit-cow-features').value = profile.features || '';
+                
+                document.getElementById('edit-profile-modal').classList.add('show');
+            },
+            
+            saveCowProfile() {
+                if (!this.currentEditingCow) return;
+                
+                this.profiles[this.currentEditingCow] = {
+                    name: document.getElementById('edit-cow-name').value,
+                    age: document.getElementById('edit-cow-age').value,
+                    weight: document.getElementById('edit-cow-weight').value,
+                    diseases: document.getElementById('edit-cow-diseases').value,
+                    lastInsemination: document.getElementById('edit-cow-last-insemination').value,
+                    cycle: document.getElementById('edit-cow-cycle').value,
+                    features: document.getElementById('edit-cow-features').value
+                };
+                
+                this.saveToStorage();
+                this.closeEditModal();
+                this.renderCowCards();
+                alert('Профиль сохранен!');
+            },
+            
+            closeEditModal() {
+                document.getElementById('edit-profile-modal').classList.remove('show');
+                this.currentEditingCow = null;
+            },
+            
+            exportToExcel() {
+                if (this.cows.length === 0) {
+                    alert('Нет данных для экспорта');
+                    return;
+                }
+
+                try {
+                    let csvContent = this.createCSVContent();
+                    
+                    const blob = new Blob([csvContent], { 
+                        type: 'text/csv;charset=utf-8;' 
+                    });
+                    
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = `отчет_фермы_${new Date().toISOString().split('T')[0]}.csv`;
+                    link.click();
+                    
+                    alert('Excel (CSV) отчет успешно создан! Файл можно открыть в Excel.');
+                    
+                } catch (error) {
+                    console.error('Ошибка при создании Excel файла:', error);
+                    alert('Произошла ошибка при создании Excel файла');
+                }
+            },
+
+            createCSVContent() {
+                let csv = '\uFEFF';
+                
+                csv += 'ОСНОВНЫЕ ДАННЫЕ\n\n';
+                csv += 'ID,Имя коровы,Статус,Дней до охоты,Часов до охоты,Минут до охоты,Дата создания,Дата окончания,Активен\n';
+                
+                this.cows.forEach(cow => {
+                    const now = new Date();
+                    const endDate = new Date(cow.endDate);
+                    const timeDiff = endDate - now;
+                    
+                    const days = timeDiff > 0 ? Math.floor(timeDiff / (1000 * 60 * 60 * 24)) : 0;
+                    const hours = timeDiff > 0 ? Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)) : 0;
+                    const minutes = timeDiff > 0 ? Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60)) : 0;
+                    
+                    csv += `${cow.id},"${cow.name}","${this.getStatusText(cow.status)}",${days},${hours},${minutes},"${this.formatDateTime(cow.createdAt || cow.startDate)}","${this.formatDateTime(cow.endDate)}","${cow.isActive ? 'Да' : 'Нет'}"\n`;
+                });
+                
+                csv += '\n\nПРОФИЛИ КОРОВ\n\n';
+                csv += 'ID коровы,Имя,Возраст,Вес (кг),Болезни и проблемы,Последнее осеменение,Биологический цикл (дней),Индивидуальные особенности\n';
+                
+                this.cows.forEach(cow => {
+                    const profile = this.profiles[cow.id] || {};
+                    csv += `${cow.id},"${profile.name || cow.name}","${profile.age || 'Не указан'}","${profile.weight || ''}","${(profile.diseases || 'Нет').replace(/"/g, '""')}","${profile.lastInsemination ? this.formatDate(profile.lastInsemination) : 'Не указано'}","${profile.cycle || '21'}","${(profile.features || 'Не указаны').replace(/"/g, '""')}"\n`;
+                });
+                
+                csv += '\n\nКОММЕНТАРИИ\n\n';
+                csv += 'ID коровы,Имя коровы,Комментарий,Статус готовности,Дата последнего обновления\n';
+                
+                this.cows.forEach(cow => {
+                    csv += `${cow.id},"${cow.name}","${(this.comments[cow.id] || 'Нет комментариев').replace(/"/g, '""')}","${this.getReadinessText(cow)}","${new Date().toLocaleString('ru-RU')}"\n`;
+                });
+                
+                csv += '\n\nСТАТИСТИКА\n\n';
+                csv += 'Показатель,Значение\n';
+                csv += `Всего коров,${this.cows.length}\n`;
+                csv += `Активные будильники,${this.cows.filter(cow => ['alarm-now', 'alarm-critical', 'alarm-warning', 'alarm-active'].includes(cow.status)).length}\n`;
+                csv += `Срочные будильники,${this.cows.filter(cow => cow.status === 'alarm-now').length}\n`;
+                csv += `Дата экспорта,"${new Date().toLocaleString('ru-RU')}"\n`;
+                
+                return csv;
+            },
+
+            exportToText() {
+                if (this.cows.length === 0) {
+                    alert('Нет данных для экспорта');
+                    return;
+                }
+
+                let textContent = 'УМНАЯ ФЕРМА - ОТЧЕТ ПО КОРОВАМ\n';
+                textContent += '================================\n\n';
+                textContent += `Сгенерировано: ${new Date().toLocaleString('ru-RU')}\n`;
+                textContent += `Всего коров: ${this.cows.length}\n\n`;
+
+                this.cows.forEach((cow, index) => {
+                    const profile = this.profiles[cow.id] || {};
+                    const endDate = new Date(cow.endDate);
+                    const now = new Date();
+                    const timeDiff = endDate - now;
+                    const daysLeft = timeDiff > 0 ? Math.floor(timeDiff / (1000 * 60 * 60 * 24)) : 0;
+                    
+                    textContent += `${index + 1}. ${cow.name}\n`;
+                    textContent += `   Статус: ${this.getStatusText(cow.status)}\n`;
+                    textContent += `   Дней до охоты: ${daysLeft}\n`;
+                    textContent += `   Возраст: ${profile.age || 'Не указан'}\n`;
+                    textContent += `   Вес: ${profile.weight ? profile.weight + ' кг' : 'Не указан'}\n`;
+                    textContent += `   Болезни: ${profile.diseases || 'Нет'}\n`;
+                    textContent += `   Последнее осеменение: ${profile.lastInsemination ? this.formatDate(profile.lastInsemination) : 'Не указано'}\n`;
+                    textContent += `   Биологический цикл: ${profile.cycle || '21'} дней\n`;
+                    textContent += `   Особенности: ${profile.features || 'Не указаны'}\n`;
+                    
+                    if (this.comments[cow.id]) {
+                        textContent += `   Комментарий: ${this.comments[cow.id]}\n`;
+                    }
+                    
+                    textContent += '\n';
+                });
+
+                const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `отчет_фермы_${new Date().toISOString().split('T')[0]}.txt`;
+                link.click();
+                
+                alert('Текстовый отчет успешно создан!');
+            },
+            
+            exportAllData() {
+                if (this.cows.length === 0) {
+                    alert('Нет данных для экспорта');
+                    return;
+                }
+
+                const data = {
+                    farmName: 'Умная ферма',
+                    exportDate: new Date().toISOString(),
+                    cows: this.cows,
+                    profiles: this.profiles,
+                    comments: this.comments,
+                    statistics: {
+                        totalCows: this.cows.length,
+                        activeAlarms: this.cows.filter(cow => 
+                            ['alarm-now', 'alarm-critical', 'alarm-warning', 'alarm-active'].includes(cow.status)
+                        ).length,
+                        alarmNowCount: this.cows.filter(cow => cow.status === 'alarm-now').length
+                    }
+                };
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `полные_данные_фермы_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+                
+                alert('Все данные успешно экспортированы в JSON файл!');
+            },
+            
+            formatTimeText(days, hours, minutes) {
+                const parts = [];
+                if (days > 0) parts.push(`${days} ${this.getDayText(days)}`);
+                if (hours > 0) parts.push(`${hours} ${this.getHourText(hours)}`);
+                if (minutes > 0) parts.push(`${minutes} ${this.getMinuteText(minutes)}`);
+                return parts.join(', ') || '0 минут';
+            },
+            
+            getDayText(days) {
+                if (days === 1) return 'день';
+                if (days >= 2 && days <= 4) return 'дня';
+                return 'дней';
+            },
+            
+            getHourText(hours) {
+                if (hours === 1) return 'час';
+                if (hours >= 2 && hours <= 4) return 'часа';
+                return 'часов';
+            },
+            
+            getMinuteText(minutes) {
+                if (minutes === 1) return 'минуту';
+                if (minutes >= 2 && minutes <= 4) return 'минуты';
+                return 'минут';
+            },
+            
+            formatDateTime(dateTimeString) {
+                try {
+                    const date = new Date(dateTimeString);
+                    return date.toLocaleString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (e) {
+                    return 'Неизвестно';
+                }
+            },
+            
+            formatDate(dateString) {
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('ru-RU');
+                } catch (e) {
+                    return 'Неизвестно';
+                }
+            },
+            
+            getStatusClass(status) {
+                const statusMap = {
+                    'alarm-now': 'status-now',
+                    'alarm-critical': 'status-critical',
+                    'alarm-warning': 'status-warning',
+                    'alarm-active': 'status-active'
+                };
+                return statusMap[status] || 'status-normal';
+            },
+            
+            getStatusText(status) {
+                const statusMap = {
+                    'alarm-now': 'ПОРА!',
+                    'alarm-critical': 'Скоро',
+                    'alarm-warning': 'Внимание',
+                    'alarm-active': 'Активно'
+                };
+                return statusMap[status] || 'Норма';
+            },
+            
+            getReadinessStatus(cow) {
+                return cow.status === 'alarm-now' ? 'ready' : 'not-ready';
+            },
+            
+            getReadinessText(cow) {
+                return this.getReadinessStatus(cow) === 'ready' ? 'Готова' : 'Не готова';
+            },
+            
+            toggleSound(enabled) {
+                this.settings.soundEnabled = enabled;
+                this.saveToStorage();
+                const soundStatus = document.getElementById('sound-status');
+                if (soundStatus) {
+                    soundStatus.textContent = enabled ? 'Звук включен' : 'Звук выключен';
+                }
+                
+                if (!enabled && this.settings.soundPlaying) {
+                    const alarmSound = document.getElementById('alarm-sound');
+                    if (alarmSound) {
+                        alarmSound.pause();
+                        alarmSound.currentTime = 0;
+                    }
+                    const testBtn = document.getElementById('sound-test-btn');
+                    if (testBtn) {
+                        testBtn.classList.remove('playing-sound');
+                    }
+                    this.settings.soundPlaying = false;
+                }
+            },
+            
+            updateStats() {
+                const totalCows = document.getElementById('total-cows');
+                const activeAlarms = document.getElementById('active-alarms');
+                const alarmNowCount = document.getElementById('alarm-now-count');
+                const nextAlarm = document.getElementById('next-alarm');
+                
+                if (totalCows) totalCows.textContent = this.cows.length;
+                
+                const nowCount = this.cows.filter(cow => cow.status === 'alarm-now').length;
+                const activeCount = this.cows.filter(cow => 
+                    ['alarm-now', 'alarm-critical', 'alarm-warning', 'alarm-active'].includes(cow.status)
+                ).length;
+                
+                if (activeAlarms) activeAlarms.textContent = activeCount;
+                if (alarmNowCount) alarmNowCount.textContent = nowCount;
+                
+                const now = new Date();
+                let nextAlarmTime = null;
+                this.cows.forEach(cow => {
+                    const endDate = new Date(cow.endDate);
+                    const timeDiff = endDate - now;
+                    if (timeDiff > 0 && (!nextAlarmTime || timeDiff < nextAlarmTime)) {
+                        nextAlarmTime = timeDiff;
+                    }
+                });
+                
+                if (nextAlarm) {
+                    if (nextAlarmTime !== null) {
+                        const days = Math.floor(nextAlarmTime / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((nextAlarmTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        nextAlarm.textContent = `${days}д ${hours}ч`;
+                    } else {
+                        nextAlarm.textContent = '-';
+                    }
+                }
+            },
+            
+            analyzeCow(cowId) {
+                const cow = this.cows.find(c => c.id === cowId);
+                alert(`🚀 AI анализ для коровы "${cow.name}" готов к интеграции!\n\nЗдесь будет нейросеть для анализа состояния коровы по видео с камер.`);
+            }
+        };
+
+        // Инициализация при загрузке
+        window.onload = function() {
+            FarmData.init();
+            SearchSystem.init();
+            initTabs();
+            initCameras();
+        };
+
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.dataset.tab + '-content';
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    if (tabId === 'observation-content') {
+                        FarmData.renderObservationData();
+                    }
+                });
+            });
+        }
+
+        const cameraStreams = { 1: null, 2: null, 3: null };
+
+        async function startCamera(cameraNumber) {
+            try {
+                const preview = document.getElementById(`camera-preview-${cameraNumber}`);
+                if (!preview) return;
+                
+                const placeholder = preview.querySelector('.camera-placeholder');
+                
+                if (placeholder) {
+                    preview.removeChild(placeholder);
+                }
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 640, height: 480 } 
+                });
+                
+                cameraStreams[cameraNumber] = stream;
+                
+                const video = document.createElement('video');
+                video.srcObject = stream;
+                video.autoplay = true;
+                video.playsInline = true;
+                preview.appendChild(video);
+                
+                const status = preview.closest('.camera-card').querySelector('.camera-status');
+                if (status) {
+                    status.textContent = 'Запись...';
+                    status.style.background = '#1dd1a1';
+                }
+                
+            } catch (error) {
+                console.error(`Ошибка запуска камеры ${cameraNumber}:`, error);
+                alert('Не удалось получить доступ к камере. Проверьте разрешения.');
+            }
+        }
+
+        function stopCamera(cameraNumber) {
+            const stream = cameraStreams[cameraNumber];
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                cameraStreams[cameraNumber] = null;
+                
+                const preview = document.getElementById(`camera-preview-${cameraNumber}`);
+                if (preview) {
+                    preview.innerHTML = '<div class="camera-placeholder">Запустите камеру для просмотра</div>';
+                    
+                    const status = preview.closest('.camera-card').querySelector('.camera-status');
+                    if (status) {
+                        status.textContent = 'Онлайн';
+                        status.style.background = '#576574';
+                    }
+                }
+            }
+        }
+
+        function initCameras() {
+            // Инициализация камер (можно добавить при необходимости)
+        }
+
+        window.FarmData = FarmData;
+        window.startCamera = startCamera;
+        window.stopCamera = stopCamera;
+        window.TelegramBot = TelegramBot;
+        window.testTelegramNotification = testTelegramNotification;
+        window.sendMassTestNotification = sendMassTestNotification;
+        window.addTelegramUser = addTelegramUser;
+        window.SearchSystem = SearchSystem;
+    </script>
+</body>
+</html>
